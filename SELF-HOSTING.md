@@ -56,7 +56,7 @@ Update with `docker compose pull && docker compose up -d`. The `/data` volume
 holds the gateway cache, tiles, conditions, and the saved service-code
 selection; back it up if you care about offline startup.
 
-**Image tags:** `latest`, `1.0`, `1.0.16`, and `edge` (main). Images are
+**Image tags:** `latest`, `1.0`, `1.0.17`, and `edge` (main). Images are
 multi-arch for linux/amd64 and linux/arm64. The container is also built and
 smoke-tested in CI.
 
@@ -381,11 +381,11 @@ The server reads:
 - Each post office's status JWS at `<api>/gateways/status`, with the default
   source at `https://po.radiopost.org/rp/v1/gateways/status`.
 
-The directory is cached for up to six hours. Status is polled once per
-`-radiopost-refresh` interval (default **10m**), with a hard minimum of **1m** as
-required by RadioPost. Gateways marked `test: true` and channels using `tcp`
-are skipped. Known modems are shown by their plain names (`Aether`,
-`Aether FM`, `ARDOP`, `AX.25`, `Mercury`, `VARA HF`, `VARA FM`); other
+The directory and status are polled once per `-radiopost-refresh` interval
+(default **10m**), with a hard minimum of **1m** as required by RadioPost; the
+open RadioPost view also refreshes automatically at that interval. Gateways
+marked `test: true` and channels using `tcp` are skipped. Known modems are shown by their plain names (`Aether`,
+`Aether FM`, `ARDOP`, `AX.25`, `Data2G`, `Mercury`, `VARA HF`, `VARA FM`); other
 non-`tcp` names are preserved and shown as reported. `scan_s` is shown on each
 channel when a gateway scans multiple frequencies. RadioPost publishes dial
 frequencies; RMS Radar derives center frequencies by adding 1.5 kHz on HF, so

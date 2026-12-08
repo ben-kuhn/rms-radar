@@ -357,7 +357,7 @@ func (s *Server) handleConfig(w http.ResponseWriter, r *http.Request) {
 	if !getOnly(w, r) {
 		return
 	}
-	writeJSON(w, map[string]any{
+	cfg := map[string]any{
 		"version":                      s.cfg.Version,
 		"service_codes":                s.loader.ServiceCodes(),
 		"default_service_codes":        append([]string(nil), cmsapi.DefaultServiceCodes...),
@@ -367,7 +367,11 @@ func (s *Server) handleConfig(w http.ResponseWriter, r *http.Request) {
 		"voacap":                       s.voacapEnabled,
 		"tile_url":                     proxyTilePath,
 		"radiopost":                    s.radiopost != nil,
-	})
+	}
+	if s.radiopost != nil {
+		cfg["radiopost_refresh_seconds"] = int(s.radiopost.RefreshInterval.Seconds())
+	}
+	writeJSON(w, cfg)
 }
 
 func getOnly(w http.ResponseWriter, r *http.Request) bool {

@@ -71,7 +71,29 @@ function channelFrequency(c) {
   return c.frequency || fmtHz(c.frequency_hz);
 }
 
+function clearRadioPostTimer() {
+  if (radioPostTimer) {
+    clearTimeout(radioPostTimer);
+    radioPostTimer = null;
+  }
+}
+
+function scheduleRadioPostRefresh() {
+  clearRadioPostTimer();
+  if (state.source !== "radiopost") return;
+  const seconds = Math.max(60, Number(state.config.radiopost_refresh_seconds) || 600);
+  radioPostTimer = setTimeout(async () => {
+    try {
+      await load();
+    } catch (err) {
+      $("status").textContent = "RadioPost refresh failed: " + err.message;
+      scheduleRadioPostRefresh();
+    }
+  }, seconds * 1000);
+}
+
 function applySource(source, rerender = true) {
+  clearRadioPostTimer();
   state.source = source === "radiopost" ? "radiopost" : "winlink";
   document.documentElement.dataset.source = state.source;
   const sel = $("source");
@@ -96,6 +118,7 @@ function applySource(source, rerender = true) {
 
 /* ---------- map ---------- */
 let map, markerLayer, rankLayer, baseTiles;
+let radioPostTimer = null;
 
 const DEFAULT_TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const TILE_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
@@ -239,6 +262,7 @@ async function load() {
     populateBandMode();
     renderConditions();
     applyFilters();
+    scheduleRadioPostRefresh();
     return;
   }
 
@@ -257,6 +281,7 @@ async function load() {
   populateBandMode();
   renderConditions();
   applyFilters();
+  clearRadioPostTimer();
 }
 
 function populateServiceCodes() {

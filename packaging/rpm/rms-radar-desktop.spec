@@ -12,7 +12,7 @@
 #   LICENSE
 
 Name:           rms-radar-desktop
-Version:        1.0.16
+Version:        1.0.17
 Release:        1%{?dist}
 Summary:        Native desktop client for the RMS Radar Winlink gateway map
 
@@ -55,6 +55,8 @@ install -Dm644 %{SOURCE3} %{buildroot}%{_datadir}/icons/hicolor/1024x1024/apps/r
 %license LICENSE
 
 %changelog
+* Tue Dec 8 2026 RMS Radar contributors - 1.0.17-1
+- Rebuild for RMS Radar 1.0.17
 * Tue Nov 24 2026 RMS Radar contributors - 1.0.16-1
 - Rebuild for RMS Radar 1.0.16
 * Tue Nov 24 2026 RMS Radar contributors - 1.0.15-1

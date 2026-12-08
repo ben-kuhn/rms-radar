@@ -25,7 +25,7 @@ const (
 	DefaultRefreshInterval = 10 * time.Minute
 	MinStatusPollInterval  = time.Minute
 	hfDialOffsetHz         = 1500
-	directoryMaxAge        = 6 * time.Hour
+	directoryMaxAge        = 10 * time.Minute
 	maxDocumentBytes       = 4 << 20
 )
 
@@ -34,6 +34,7 @@ var modemLabels = map[string]string{
 	"aether-fm": "Aether FM",
 	"ardop":     "ARDOP",
 	"ax25":      "AX.25",
+	"data2g":    "Data2G",
 	"mercury":   "Mercury",
 	"vara-hf":   "VARA HF",
 	"vara-fm":   "VARA FM",
@@ -103,7 +104,7 @@ func (l *Loader) Snapshot(ctx context.Context, force bool) ([]catalog.Station, t
 		return l.stations, l.fetchedAt, l.lastErr
 	}
 
-	if l.directory == nil || now.Sub(l.dirAt) >= directoryMaxAge {
+	if l.directory == nil || force || now.Sub(l.dirAt) >= directoryMaxAge {
 		dir, err := l.fetchDirectory(ctx)
 		if err != nil {
 			l.lastErr = err

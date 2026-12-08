@@ -112,7 +112,7 @@ func TestNewLoaderIntervalFloor(t *testing.T) {
 }
 
 func TestModeLabels(t *testing.T) {
-	for _, m := range []string{"aether", "aether-fm", "ardop", "ax25", "mercury", "vara-hf", "vara-fm"} {
+	for _, m := range []string{"aether", "aether-fm", "ardop", "ax25", "data2g", "mercury", "vara-hf", "vara-fm"} {
 		if _, ok := modemLabels[m]; !ok {
 			t.Errorf("missing modem label %q", m)
 		}
