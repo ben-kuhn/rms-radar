@@ -21,6 +21,7 @@ var CommunityModems = map[string]string{
 	"IONHF":   "IONHF",
 	"XARA":    "XARA",
 	"AETHER":  "Aether",
+	"OPENHF":  "OPENHF",
 }
 
 // dedicatedModemCodes are service codes whose whole purpose is the modem
@@ -34,6 +35,7 @@ var dedicatedModemCodes = map[string]bool{
 	"IONHF":   true,
 	"XARA":    true,
 	"AETHER":  true,
+	"OPENHF":  true,
 }
 
 // Channel is a normalized, display-ready channel. Mode is the label to show;
@@ -191,6 +193,8 @@ func modeFamily(mode string) string {
 		return "XARA"
 	case strings.HasPrefix(m, "AETHER"):
 		return "Aether"
+	case strings.HasPrefix(m, "OPENHF"):
+		return "OPENHF"
 	case strings.HasPrefix(m, "ARDOP"):
 		return "ARDOP"
 	case strings.HasPrefix(m, "PACKET"):

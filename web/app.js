@@ -43,7 +43,7 @@ const BAND_ORDER = ["160m","80m","60m","40m","30m","20m","17m","15m","12m","10m"
 const VHF_MIN_HZ = 30e6;
 const VHF_BANDS = new Set(["6m", "2m", "1.25m", "70cm", "33cm", "23cm"]);
 const isHfChannel = (c) => !(c.frequency_hz >= VHF_MIN_HZ || VHF_BANDS.has(c.band));
-const MODE_ORDER = ["VARA","VARA HF","VARA FM","Mercury","VardeFM","MODEM73","DATA2G","IONHF","XARA","Aether","Aether FM","ARDOP","AX.25","Packet","PACTOR","Robust Packet","WINMOR","Other"];
+const MODE_ORDER = ["VARA","VARA HF","VARA FM","Mercury","VardeFM","MODEM73","DATA2G","IONHF","XARA","Aether","OPENHF","Aether FM","ARDOP","AX.25","Packet","PACTOR","Robust Packet","WINMOR","Other"];
 
 /* ---------- theme ---------- */
 function applyTheme(theme) {
@@ -319,9 +319,11 @@ function populateBandMode() {
     }
   }
 
-  // Keep Aether visible in Winlink mode even before any gateway advertises it.
-  if (state.source === "winlink" && (state.config.service_codes || []).includes("AETHER")) {
-    modes.add("Aether");
+  // Keep known dedicated services visible before any gateway advertises them.
+  if (state.source === "winlink") {
+    const configured = state.config.service_codes || [];
+    if (configured.includes("AETHER")) modes.add("Aether");
+    if (configured.includes("OPENHF")) modes.add("OPENHF");
   }
 
   const bandSel = $("band");

@@ -12,7 +12,7 @@ func TestModeFamily(t *testing.T) {
 		"Mercury": "Mercury", "VardeFM": "VardeFM",
 		"Mercury 500": "Mercury", "VardeFM WIDE": "VardeFM",
 		"MODEM73 2400": "MODEM73", "DATA2G 2750": "DATA2G",
-		"IONHF": "IONHF", "XARA": "XARA", "Aether": "Aether", "ARDOP 2000": "ARDOP",
+		"IONHF": "IONHF", "XARA": "XARA", "Aether": "Aether", "OPENHF": "OPENHF", "ARDOP 2000": "ARDOP",
 		"Packet 1200": "Packet", "Pactor 3": "PACTOR", "Robust Packet": "Robust Packet",
 		"WINMOR 1600": "WINMOR", "Unknown": "Other",
 	}
@@ -140,6 +140,8 @@ func TestCommunityModemLabels(t *testing.T) {
 		{"XARA", "VARA 500", "XARA"},
 		{"AETHER", "VARA", "Aether"},
 		{"AETHER", "VARA HF", "Aether"},
+		{"OPENHF", "VARA HF", "OPENHF"},
+		{"OPENHF", "ARDOP 2000", "OPENHF"},
 		// Non-VARA modes under a community code keep their real mode.
 		{"MERCURY", "ARDOP 2000", "ARDOP 2000"},
 		{"VARDEFM", "Packet 1200", "Packet 1200"},
