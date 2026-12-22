@@ -11,7 +11,7 @@ depends=()
 makedepends=('go')
 optdepends=('voacapl: point-to-point HF propagation forecasts (requires the itshfbc data)')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('22275661f00453de03aa0e3d1386b02c084c8c5107600b0bd05403f317adef35')
+sha256sums=('14b7c031a2be1bac2c484ae6c2a7019e84e82f485e09e755715416886cba48e7')
 
 build() {
   cd "${pkgname}-${pkgver}"
