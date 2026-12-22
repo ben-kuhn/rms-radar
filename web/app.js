@@ -21,6 +21,7 @@ const $ = (id) => document.getElementById(id);
 
 // Bump the version to show the notice again after its wording changes.
 const NOTICE_KEY = "rmsradar-notice-v1";
+const BANNER_KEY = "rmsradar-banner-p2p-2026-12";
 
 // Mobile map/list switcher.
 const MOBILE_VIEW_KEY = "rmsradar-mobile-view";
@@ -657,6 +658,21 @@ function setNote(msg) {
   $("conditions").hidden = !(msg || state.conditions);
 }
 
+/* ---------- announcement banner ---------- */
+function initBanner() {
+  const el = $("alert-banner");
+  if (!el) return;
+  try {
+    if (localStorage.getItem(BANNER_KEY)) return;
+  } catch (_) {}
+  el.hidden = false;
+  $("alert-banner-close").addEventListener("click", () => {
+    el.hidden = true;
+    try { localStorage.setItem(BANNER_KEY, "1"); } catch (_) {}
+    if (map) map.invalidateSize();
+  });
+}
+
 /* ---------- notice ---------- */
 function initNotice() {
   const el = $("notice");
@@ -918,6 +934,7 @@ function wireEvents() {
   let source = "winlink";
   try { source = localStorage.getItem(SOURCE_KEY) || "winlink"; } catch (_) {}
   applySource(source, false);
+  initBanner();
   initNotice();
   initMap();
   initMobileTabs();

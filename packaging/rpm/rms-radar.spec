@@ -10,7 +10,7 @@
 # local build provides it.
 
 Name:           rms-radar
-Version:        1.0.18
+Version:        1.0.19
 Release:        1%{?dist}
 Summary:        Winlink RMS gateway map with service-code filtering and propagation ranking
 
@@ -75,6 +75,8 @@ install -Dm644 contrib/desktop/rms-radar-1024.png %{buildroot}%{_datadir}/icons/
 %systemd_postun rms-radar.service
 
 %changelog
+* Tue Dec 22 2026 RMS Radar contributors - 1.0.19-1
+- Add ARSFI P2P testing announcement banner
 * Mon Dec 14 2026 RMS Radar contributors - 1.0.18-1
 - Add OPENHF service code option
 * Tue Dec 8 2026 RMS Radar contributors - 1.0.17-1

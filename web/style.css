@@ -47,6 +47,39 @@ body {
   overflow: hidden;
 }
 
+/* ---- announcement banner ---- */
+.alert-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #fff;
+  background: #b42318;
+  border-bottom: 1px solid #7a1710;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.alert-banner-body { flex: 1; min-width: 0; }
+.alert-banner-lead { font-weight: 700; }
+.alert-banner a { color: #fff; font-weight: 600; text-underline-offset: 2px; }
+.alert-banner a:hover,
+.alert-banner a:focus-visible { color: #ffe4e1; }
+.alert-banner-close {
+  flex: none;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+.alert-banner-close:hover,
+.alert-banner-close:focus-visible { background: rgba(255, 255, 255, 0.28); }
+
 /* ---- notice ---- */
 .notice {
   display: flex;
